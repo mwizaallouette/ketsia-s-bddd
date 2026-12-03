@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ketsia's Birthday!!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: linear-gradient(160deg, rgb(95, 135, 168), rgb(62, 98, 130));
+            color: #ffffff;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            padding: 36px 28px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(20, 40, 60, 0.3);
+            animation: fadeUp 0.8s ease both;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 2rem;
+        }
+
+        p {
+            margin: 0 0 24px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e6ecff;
+        }
+
+        select {
+            width: 100%;
+            font: inherit;
+            font-size: 18px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 14px;
+            background: #ffffff;
+            color: rgb(56, 53, 53);
+        }
+
+        #preview {
+            min-height: 90px;
+            margin: 20px 0 4px;
+            font-size: 64px;
+            line-height: 90px;
+        }
+
+        #preview.pop {
+            animation: pop 0.35s ease;
+        }
+
+        #button {
+            font: inherit;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 28px;
+            margin-top: 8px;
+            background: #ffffff;
+            color: rgb(70, 102, 129);
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #button:hover {
+            transform: translateY(-3px);
+            background: #ffe3ef;
+        }
+
+        #button:active {
+            transform: translateY(0);
+        }
+
+        select:focus-visible,
+        #button:focus-visible {
+            outline: 3px solid #ffe3ef;
+            outline-offset: 3px;
+        }
+
+        #message {
+            min-height: 2.4em;
+            margin: 22px 0 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #message.show {
+            opacity: 1;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pop {
+            0%   { transform: scale(0.6); }
+            70%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Ketsia's birthdayyy!!!! 🎉</h1>
+        <p>We're here to celebrate you, girl, and we love you!!!!!!!!</p>
+
+        <label for="giftSelect">Pick a gift!! 💖</label>
+        <select id="giftSelect">
+            <option value="" disabled selected>Choose one...</option>
+            <option value="cake">Cake 🎂</option>
+            <option value="car">Car 🏎️</option>
+            <option value="me">Me 😝😝😝</option>
+            <option value="other">Other (what else could you want apart from me??)</option>
+        </select>
+
+        <div id="preview" aria-hidden="true"></div>
+
+        <button type="button" id="button">I want my gift!!</button>
+
+        <p id="message" aria-live="polite"></p>
+    </main>
+
+    <script>
+        const gifts = {
+            cake:  { emoji: "🎂", text: "Cake it is! Make a wish! ✨" },
+            car:   { emoji: "🏎️", text: "A car?! Ambitious... 😂" },
+            me:    { emoji: "😝", text: "Great choice. Delivered in person!" },
+            other: { emoji: "😏", text: "Other?? What else could you want apart from me??" }
+        };
+
+        const select = document.getElementById("giftSelect");
+        const preview = document.getElementById("preview");
+        const message = document.getElementById("message");
+        const button = document.getElementById("button");
+
+        select.addEventListener("change", function () {
+            preview.textContent = gifts[select.value].emoji;
+            preview.classList.remove("pop");
+            void preview.offsetWidth; // restarts the animation
+            preview.classList.add("pop");
+            message.classList.remove("show");
+        });
+
+        button.addEventListener("click", function () {
+            const gift = gifts[select.value];
+            message.textContent = gift ? gift.text : "Pick a gift first! 💖";
+            message.classList.remove("show");
+            void message.offsetWidth;
+            message.classList.add("show");
+        });
+    </script>
+</body>
+</html>
